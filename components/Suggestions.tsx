@@ -15,6 +15,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList, "map">;
 
 const Suggestions = () => {
   const navigation = useNavigation<NavigationProp>();
+  
   return (
     <View style={tw`mt-3`}>
       <View style={tw`flex-row items-center justify-between`}>
@@ -23,6 +24,7 @@ const Suggestions = () => {
           <Text style={tw`text-base font-semibold`}>See all</Text>
         </Link>
       </View>
+      
       <FlatList
         showsHorizontalScrollIndicator={false}
         data={suggestionsData}
@@ -32,6 +34,12 @@ const Suggestions = () => {
           <TouchableOpacity
             onPress={() => navigation.navigate("map")}
             style={tw`p-5 border border-gray-300 mt-3 mr-3 rounded-lg`}
+            
+            /* --- ADDED FOR AI ACCESSIBILITY --- */
+            accessible={true}
+            accessibilityLabel={item?.title} // AI reads this: "I found [Title], select it?"
+            accessibilityRole="button"
+            /* ---------------------------------- */
           >
             <Image
               source={{ uri: item?.image }}
